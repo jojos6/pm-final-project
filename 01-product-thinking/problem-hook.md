@@ -1,18 +1,13 @@
-# Problem Hook & Value Proposition, Module 1
+# Problem Hook & Value Proposition (Module 1)
 
-- **Scenario:** RouteLogic Velocity (B2B)
+## Responses
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** RouteLogic Velocity
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** Sharp decline in usage among the people responsible for real-time fleet coordination; the largest enterprise account is trialing a leaner competitor; the product’s complexity is hindering the operations it was meant to speed up.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** Trialing a leaner competitor for their most time-sensitive work.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** RouteLogic’s complexity has turned a simple job into a struggle, slowed time-sensitive work, driven a sharp decline in usage, and pushed its largest enterprise account to trial a leaner competitor.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** RouteLogic Velocity will strip distractions, restore core value, keep high-end enterprise capabilities out of the everyday user’s way, and prove the platform can still be the fastest tool on the market as usage declines and the largest enterprise account trials a leaner competitor.
 
-## Strategic crisis
-If RouteLogic does nothing for the next 12 months, it risks losing ownership of the day-to-day logistics workflow while competitors become the tools that frontline teams actually rely on.
-
-## Moment of misery
-The user is currently forced to leave RouteLogic and manage critical logistics work through phone cameras, WhatsApp/group texts, phone calls, and Excel/Google Sheets because RouteLogic is not the fastest or easiest way to coordinate work in the moment.
-
-## Problem hook
-Every day RouteLogic forces drivers and coordinators to leave the platform for photos, group texts, and spreadsheets, creating an opening for faster competitors to own the frontline workflow and eventually displace RouteLogic from its most valuable accounts.
-
-## Value proposition
-For FOR field teams, drivers, and frontline coordinators who currently rely on phone photos, group texts, and spreadsheets to get their work done,, we will WE WILL make RouteLogic the fastest way to capture proof of delivery, report issues, and coordinate deliveries from the field, while seamlessly feeding enterprise compliance and reporting workflows, because BECAUSE every day work happens outside the platform, competitors gain ownership of the frontline workflow, weakening RouteLogic's customer retention, growth, and long-term market position..
-
-## Cold-read self-review
-Yes. The business risk is high-stakes, and the misery is systemic.
+## Cold-read your own hook
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** A high-stakes threat.
+- **Is the moment of misery a systemic problem or just an edge case?:** A systemic problem affecting the 95% who rely on RouteLogic daily.
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** It removes the obstacle by stripping distractions, restoring core value, and keeping high-end enterprise capabilities out of the everyday user’s way.
