@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity Roadmap</title>
+  <style>
+    :root {
+      --navy: #10233d;
+      --blue: #3157d5;
+      --green: #168267;
+      --amber: #a5680c;
+      --red: #b33f55;
+      --page: #f3f6fb;
+      --panel: #fff;
+      --line: #d3dae7;
+      --muted: #596579;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--navy);
+      font: 16px/1.45 Arial, sans-serif;
+    }
+
+    main {
+      width: min(1400px, calc(100% - 40px));
+      margin: 30px auto;
+      padding: 36px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(16, 35, 61, 0.1);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 5vw, 48px);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .team {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #e9eeff;
+      color: #233d9b;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    button {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .lane {
+      min-height: 390px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f8faff;
+    }
+
+    .lane[hidden] { display: none; }
+
+    .lane-header {
+      margin-bottom: 18px;
+    }
+
+    .lane-header h2 {
+      margin: 0 0 4px;
+      font-size: 25px;
+    }
+
+    .lane-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 5px 14px rgba(16, 35, 61, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 35, 61, 0.12);
+    }
+
+    .card h3 {
+      margin: 10px 0 7px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .quick-win { background: var(--green); }
+    .fill-in { background: var(--blue); }
+    .major-project { background: var(--amber); }
+    .time-sinker { background: var(--red); }
+
+    .empty {
+      padding: 30px 18px;
+      border: 2px dashed var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .cut-list {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid #efbdc7;
+      border-radius: 16px;
+      background: #fdecef;
+    }
+
+    .cut-list h2 {
+      margin: 0 0 5px;
+      color: var(--red);
+    }
+
+    .cut-list > p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .cut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cut-grid .card {
+      border-left-color: var(--red);
+    }
+
+    dialog {
+      width: min(540px, calc(100% - 32px));
+      padding: 26px;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 25px 70px rgba(16, 35, 61, 0.3);
+    }
+
+    dialog::backdrop {
+      background: rgba(16, 35, 61, 0.55);
+    }
+
+    dialog h2 { margin-top: 0; }
+    dialog p { color: var(--muted); }
+
+    dialog button {
+      float: right;
+      background: var(--blue);
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      header { flex-direction: column; }
+      .lanes, .cut-grid { grid-template-columns: 1fr; }
+      .lane { min-height: auto; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+
+      body { background: white; }
+
+      main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .controls { display: none; }
+      .lane { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>RouteLogic Velocity Roadmap</h1>
+        <p>Prioritizing frontline reliability over administrative expansion.</p>
+      </div>
+      <div class="team">2 engineers · 1 designer · 1 CS lead</div>
+    </header>
+
+    <nav class="controls" aria-label="Roadmap filters">
+      <button class="active" data-filter="all">Show all</button>
+      <button data-filter="now">Now</button>
+      <button data-filter="next">Next</button>
+      <button data-filter="later">Later</button>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lanes">
+      <article class="lane" data-lane="now">
+        <div class="lane-header">
+          <h2>NOW</h2>
+          <p>Pilot · 4 weeks · 3 accounts</p>
+        </div>
+
+        <div class="cards">
+          <article class="card"
+            data-title="B6 Driver Alert Notifications"
+            data-rationale="Directly reduces route-change calls and texts.">
+            <span class="badge quick-win">Quick Win</span>
+            <h3>B6 Driver Alert Notifications</h3>
+            <p>Directly reduces route-change calls and texts.</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="lane" data-lane="next">
+        <div class="lane-header">
+          <h2>NEXT</h2>
+          <p>GA release · Weeks 5–8</p>
+        </div>
+
+        <div class="empty">
+          No features committed. Pilot evidence determines the GA scope.
+        </div>
+      </article>
+
+      <article class="lane" data-lane="later">
+        <div class="lane-header">
+          <h2>LATER</h2>
+          <p>Backlog · Reassess after GA</p>
+        </div>
+
+        <div class="cards">
+          <article class="card"
+            data-title="B1 One-Click Compliance Checklist"
+            data-rationale="Strong coordinator evidence, but indirect driver impact.">
+            <span class="badge time-sinker">Time Sinker</span>
+            <h3>B1 One-Click Compliance Checklist</h3>
+            <p>Strong coordinator evidence, but indirect driver impact.</p>
+          </article>
+
+          <article class="card"
+            data-title="B3 Shift Handoff Wizard"
+            data-rationale="Saves coordinator time but misses primary friction.">
+            <span class="badge fill-in">Fill-In</span>
+            <h3>B3 Shift Handoff Wizard</h3>
+            <p>Saves coordinator time but misses primary friction.</p>
+          </article>
+
+          <article class="card"
+            data-title="B5 Step Progress Indicator"
+            data-rationale="Shows progress without removing workflow delays.">
+            <span class="badge fill-in">Fill-In</span>
+            <h3>B5 Step Progress Indicator</h3>
+            <p>Shows progress without removing workflow delays.</p>
+          </article>
+
+          <article class="card"
+            data-title="B9 Compliance Audit Trail Export"
+            data-rationale="Protects compliance but does not improve completion.">
+            <span class="badge fill-in">Fill-In</span>
+            <h3>B9 Compliance Audit Trail Export</h3>
+            <p>Protects compliance but does not improve completion.</p>
+          </article>
+
+          <article class="card"
+            data-title="B10 In-App Coordinator Training"
+            data-rationale="Training cannot fix crashes or offline failure.">
+            <span class="badge fill-in">Fill-In</span>
+            <h3>B10 In-App Coordinator Training</h3>
+            <p>Training cannot fix crashes or offline failure.</p>
+          </article>
+        </div>
+      </article>
+    </section>
+
+    <section class="cut-list">
+      <h2>Cut List</h2>
+      <p>Explicitly excluded to protect the pilot’s frontline scope.</p>
+
+      <div class="cut-grid">
+        <article class="card"
+          data-title="B2 Smart Daily Report Auto-Fill"
+          data-rationale="AI effort without improving driver completion.">
+          <span class="badge time-sinker">Time Sinker</span>
+          <h3>B2 Smart Daily Report Auto-Fill</h3>
+          <p>AI effort without improving driver completion.</p>
+        </article>
+
+        <article class="card"
+          data-title="B4 Mobile-First Coordinator Dashboard"
+          data-rationale="Large rebuild misaligned with the driver metric.">
+          <span class="badge time-sinker">Time Sinker</span>
+          <h3>B4 Mobile-First Coordinator Dashboard</h3>
+          <p>Large rebuild misaligned with the driver metric.</p>
+        </article>
+
+        <article class="card"
+          data-title="B7 Contextual AI ETA Display"
+          data-rationale="Low adoption and weak metric alignment.">
+          <span class="badge time-sinker">Time Sinker</span>
+          <h3>B7 Contextual AI ETA Display</h3>
+          <p>Low adoption and weak metric alignment.</p>
+        </article>
+
+        <article class="card"
+          data-title="B8 Fleet Analytics Manager View"
+          data-rationale="Sales-led capability unrelated to frontline misery.">
+          <span class="badge time-sinker">Time Sinker</span>
+          <h3>B8 Fleet Analytics Manager View</h3>
+          <p>Sales-led capability unrelated to frontline misery.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="feature-dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-rationale"></p>
+    <button id="dialog-close">Close</button>
+  </dialog>
+
+  <script>
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const lanes = document.querySelectorAll("[data-lane]");
+    const cards = document.querySelectorAll(".card");
+    const dialog = document.querySelector("#feature-dialog");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const dialogRationale = document.querySelector("#dialog-rationale");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          item.classList.toggle("active", item === button);
+        });
+
+        lanes.forEach((lane) => {
+          lane.hidden = filter !== "all" && lane.dataset.lane !== filter;
+        });
+      });
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        dialogTitle.textContent = card.dataset.title;
+        dialogRationale.textContent = card.dataset.rationale;
+        dialog.showModal();
+      });
+    });
+
+    document.querySelector("#dialog-close").addEventListener("click", () => {
+      dialog.close();
+    });
+  </script>
+</body>
+</html>
