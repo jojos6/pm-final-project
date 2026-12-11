@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic GTM Launch Plan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #07111f;
+      --panel: #102037;
+      --panel-2: #152942;
+      --line: #2b425f;
+      --text: #f7f9fc;
+      --muted: #a9b8cb;
+      --blue: #5da9ff;
+      --green: #39d3a2;
+      --orange: #ffad32;
+      --red: #ff738c;
+      --purple: #aa8cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(93, 169, 255, 0.13), transparent 28%),
+        radial-gradient(circle at 8% 92%, rgba(170, 140, 255, 0.1), transparent 25%),
+        var(--page);
+      color: var(--text);
+      font: 16px/1.45 Arial, Helvetica, sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow-y: auto;
+      padding: clamp(26px, 4vw, 58px);
+    }
+
+    .slide.active {
+      display: grid;
+      align-content: center;
+      animation: enter 0.25s ease-out;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .frame {
+      width: min(1320px, 100%);
+      margin: auto;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .slide-number {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin-top: 0; }
+
+    h1 {
+      max-width: 1050px;
+      margin-bottom: 16px;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .lead {
+      max-width: 1050px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 25px);
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 15px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .panel,
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(16, 32, 55, 0.92);
+    }
+
+    .panel { padding: clamp(20px, 2.5vw, 30px); }
+    .card { padding: 18px; }
+
+    .card p,
+    .panel p,
+    .small {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .pill,
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .status::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .green { color: var(--green); }
+    .amber { color: var(--orange); }
+    .red { color: var(--red); }
+    .blue { color: var(--blue); }
+    .purple { color: var(--purple); }
+
+    .verdict {
+      padding: 22px;
+      border: 1px solid rgba(255, 173, 50, 0.45);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(255, 173, 50, 0.18), rgba(255, 173, 50, 0.05));
+    }
+
+    .verdict strong {
+      display: block;
+      margin: 10px 0 8px;
+      color: var(--orange);
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .strategy {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 15px;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .callout {
+      margin-top: 15px;
+      padding: 14px 18px;
+      border-left: 5px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      background: rgba(93, 169, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .callout strong { color: var(--blue); }
+
+    .channel {
+      border-top: 5px solid var(--blue);
+      min-height: 195px;
+    }
+
+    .channel .number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: rgba(93, 169, 255, 0.15);
+      color: var(--blue);
+      font-weight: 900;
+      place-items: center;
+    }
+
+    .risk {
+      display: block;
+      margin-top: 9px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .execution-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1.25fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    li + li { margin-top: 7px; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .phase {
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--green);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .phase strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--green);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .phase p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .metric {
+      min-height: 250px;
+      border-top: 5px solid var(--green);
+    }
+
+    .target {
+      display: block;
+      margin: 14px 0 8px;
+      color: var(--green);
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .formula {
+      margin-top: 12px;
+      padding: 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .trigger-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .trigger {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+      background: rgba(255, 173, 50, 0.07);
+    }
+
+    .trigger.stop {
+      border-left-color: var(--red);
+      background: rgba(255, 115, 140, 0.07);
+    }
+
+    .trigger p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .gate {
+      padding: 16px;
+      border: 1px solid rgba(255, 173, 50, 0.4);
+      border-radius: 14px;
+      background: rgba(255, 173, 50, 0.08);
+    }
+
+    .gate ul {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .navigation {
+      position: fixed;
+      z-index: 20;
+      right: 22px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 17, 31, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .navigation button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .navigation button:hover,
+    .navigation button:focus-visible {
+      border-color: var(--blue);
+      color: var(--blue);
+      outline: none;
+    }
+
+    .counter {
+      min-width: 54px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .progress {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      transition: width 0.2s ease;
+    }
+
+    .prototype-link {
+      position: fixed;
+      z-index: 20;
+      left: 22px;
+      bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 1px solid var(--blue);
+      border-radius: 999px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(7, 17, 31, 0.3);
+    }
+
+    .prototype-link:hover,
+    .prototype-link:focus-visible {
+      background: #3c8fe9;
+      outline: 3px solid rgba(93, 169, 255, 0.24);
+      outline-offset: 3px;
+    }
+
+    .prototype-proof {
+      margin-top: 15px;
+      padding: 14px 18px;
+      border: 1px solid rgba(57, 211, 162, 0.36);
+      border-radius: 13px;
+      background: rgba(57, 211, 162, 0.08);
+      color: var(--muted);
+    }
+
+    .prototype-proof strong { color: var(--green); }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .deck { height: auto; }
+      .slide,
+      .slide.active {
+        position: relative;
+        display: block;
+        min-height: 100vh;
+        padding: 64px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .strategy,
+      .strategy-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .execution-bottom,
+      .decision-grid,
+      .trigger-list {
+        grid-template-columns: 1fr;
+      }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .navigation,
+      .progress,
+      .prototype-link { display: none; }
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+        background: white;
+        color: #10233d;
+      }
+      .deck { height: auto; }
+      .slide,
+      .slide.active {
+        position: relative;
+        display: block;
+        min-height: 100vh;
+        padding: 32px;
+        color: #10233d;
+        page-break-after: always;
+        animation: none;
+      }
+      .slide:last-child { page-break-after: auto; }
+      .panel,
+      .card,
+      .phase,
+      .gate {
+        background: #f8fafc;
+        color: #10233d;
+        break-inside: avoid;
+      }
+      .card p,
+      .panel p,
+      .small,
+      .formula,
+      .phase p,
+      .trigger p {
+        color: #55657a;
+      }
+      .navigation,
+      .progress,
+      .prototype-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main class="deck">
+    <section class="slide active" data-title="What is it and why">
+      <div class="frame">
+        <div class="topline">
+          <p class="eyebrow">Slide 1</p>
+          <span class="slide-number">01 / 03</span>
+        </div>
+        <h1>What is it &amp; WHY?</h1>
+        <p class="lead"><strong>Driver Alert Notifications</strong> gives frontline drivers reliable in-app route-change updates, replacing calls and texts during a controlled four-week RouteLogic pilot across three accounts.</p>
+
+        <div class="strategy">
+          <div class="verdict">
+            <span class="status amber">Senior review</span>
+            <strong>CONDITIONAL<br>GO</strong>
+            <p class="small">The strategy is sound. Final approval requires named owners, confirmed measurement, and an explicit contingency decision.</p>
+          </div>
+
+          <div class="strategy-grid">
+            <article class="card">
+              <span class="status green">Audience fits goal</span>
+              <h3 style="margin-top: 14px;">Frontline delivery drivers</h3>
+              <p>They are the people bypassing RouteLogic when routes change. Coordinators are secondary enablers—not the adoption audience.</p>
+            </article>
+            <article class="card">
+              <span class="status green">Goal is behavioral</span>
+              <h3 style="margin-top: 14px;">Engagement, not awareness</h3>
+              <p>Drivers must open the alert, understand the change, and continue on the latest route without side-channel intervention.</p>
+            </article>
+            <article class="card">
+              <span class="status green">Tier is right-sized</span>
+              <h3 style="margin-top: 14px;">M — Targeted launch</h3>
+              <p>Three accounts need focused communication and support. Press, paid media, events, and broad customer promotion add noise.</p>
+            </article>
+            <article class="card">
+              <span class="status purple">Expansion gate</span>
+              <h3 style="margin-top: 14px;">Earn the next launch tier</h3>
+              <p>Expand only after adoption targets are met, CSAT stays protected, and no route-integrity incident occurs.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Behavior change:</strong> route change → in-app alert → latest route opened within 10 seconds and two taps → route completed without calls, texts, screenshots, or dispatcher intervention.</div>
+        <div class="prototype-proof"><strong>Connected product proof:</strong> the interactive prototype validates assigned-driver delivery, newest-version-wins, offline recovery, two-tap access, retry behavior, and route-integrity protection.</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="How you will know it works">
+      <div class="frame">
+        <div class="topline">
+          <p class="eyebrow">Slide 2</p>
+          <span class="slide-number">02 / 03</span>
+        </div>
+        <h2>How you will know it works</h2>
+
+        <div class="grid-3">
+          <article class="card metric">
+            <h3>Changed-route workflow adoption</h3>
+            <span class="target">+20%</span>
+            <p>Relative increase versus each account’s two-week pre-pilot baseline.</p>
+            <div class="formula">Changed-route stops completed entirely in RouteLogic ÷ all stops assigned after a route change</div>
+          </article>
+          <article class="card metric">
+            <h3>Manual workaround rate</h3>
+            <span class="target">−30%</span>
+            <p>Relative reduction by the end of Week 4.</p>
+            <div class="formula">Route-change events followed within 15 minutes by a call, text, screenshot, or paper workaround ÷ all route-change events</div>
+          </article>
+          <article class="card metric">
+            <h3>Alert-to-latest-route success</h3>
+            <span class="target">≥90%</span>
+            <p>Of eligible delivered alerts by the end of Week 4.</p>
+            <div class="formula">Alerts opening the latest route within 10 seconds and no more than two taps ÷ eligible alerts delivered</div>
+          </article>
+        </div>
+
+        <div class="decision-grid">
+          <div class="trigger-list">
+            <div class="trigger">
+              <strong>Week 1 warning</strong>
+              <p>&lt;70% alert-to-route success: review five driver sessions and fix training, copy, or workflow before expansion.</p>
+            </div>
+            <div class="trigger">
+              <strong>Week 2 warning</strong>
+              <p>&lt;10% workaround improvement: interview drivers and coordinators to identify trust, timing, or coverage failures.</p>
+            </div>
+            <div class="trigger stop">
+              <strong>Immediate pause</strong>
+              <p>Any wrong-driver, stale-version, or fabricated route change stops expansion until resolved and reapproved.</p>
+            </div>
+          </div>
+
+          <div class="gate">
+            <h3>Success guardrails</h3>
+            <ul>
+              <li>Manager Reporting CSAT remains ≥4.5/5.</li>
+              <li>Route-change detail accuracy remains ≥95%.</li>
+              <li>Zero wrong-driver, stale-version, or fabricated changes.</li>
+            </ul>
+            <p class="small" style="margin-top: 12px;"><strong>Week 5 decision:</strong> expand if targets are met; iterate and repeat if the cause is correctable; stop or redesign if trust or safety fails.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="How you will land it">
+      <div class="frame">
+        <div class="topline">
+          <p class="eyebrow">Slide 3</p>
+          <span class="slide-number">03 / 03</span>
+        </div>
+        <h2>How you will land it</h2>
+
+        <div class="grid-3">
+          <article class="card channel">
+            <span class="number">1</span>
+            <h3>In-app announcement and guided prompt</h3>
+            <p>Primary driver channel. Display on Route Home and link directly to the updated route.</p>
+            <span class="risk">Offline mitigation: persist and display within five seconds of reconnection.</span>
+          </article>
+          <article class="card channel">
+            <span class="number">2</span>
+            <h3>Coordinator email and launch toolkit</h3>
+            <p>Enabler channel. Require named-coordinator acknowledgement and a scheduled shift briefing.</p>
+            <span class="risk">Flag: email alone does not reach drivers.</span>
+          </article>
+          <article class="card channel">
+            <span class="number">3</span>
+            <h3>Live fleet briefing and training</h3>
+            <p>Demonstrate alerts, highlighted changes, offline recovery, retry, and when not to use side channels.</p>
+            <span class="risk">Coverage: attendance log, recording, and quick-start guide for missed shifts.</span>
+          </article>
+        </div>
+
+        <div class="execution-bottom">
+          <div class="panel">
+            <h3>Enablement assets</h3>
+            <ul class="small">
+              <li>In-app walkthrough and quick-start guide</li>
+              <li>Short demo and coordinator briefing deck</li>
+              <li>FAQ, troubleshooting, and escalation path</li>
+              <li>Feedback survey and metric tracker</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Ownership and budget</h3>
+            <p class="small"><strong>Required names:</strong> PM, CS lead, Designer, Engineering lead, and Support owner. Role placeholders do not pass sign-off.</p>
+            <p class="small" style="margin-top: 10px;"><strong>Budget:</strong> €0 paid media/software. Explicitly approve €0 contingency or state a fixed amount, approver, and permitted use.</p>
+          </div>
+          <div class="panel">
+            <h3>Timeline</h3>
+            <div class="timeline">
+              <div class="phase"><strong>−2–0</strong><p>Baseline, assets, training, dry run</p></div>
+              <div class="phase"><strong>W1</strong><p>Launch Account 1</p></div>
+              <div class="phase"><strong>W2</strong><p>Gate; expand to 2–3</p></div>
+              <div class="phase"><strong>W3</strong><p>Observe and correct</p></div>
+              <div class="phase"><strong>W4</strong><p>Complete pilot</p></div>
+              <div class="phase"><strong>W5</strong><p>Expand, iterate, or stop</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="prototype-link" href="driver-alert-prototype.html">Open interactive prototype →</a>
+
+  <nav class="navigation" aria-label="Presentation controls">
+    <button id="previousSlide" type="button" aria-label="Previous slide">←</button>
+    <span class="counter" id="slideCounter">1 / 3</span>
+    <button id="nextSlide" type="button" aria-label="Next slide">→</button>
+  </nav>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const progressBar = document.getElementById("progressBar");
+    let activeIndex = 0;
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === activeIndex);
+      });
+      counter.textContent = `${activeIndex + 1} / ${slides.length}`;
+      progressBar.style.width = `${((activeIndex + 1) / slides.length) * 100}%`;
+      document.title = `${slides[activeIndex].dataset.title} — RouteLogic GTM`;
+    }
+
+    document.getElementById("previousSlide").addEventListener("click", () => showSlide(activeIndex - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => showSlide(activeIndex + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        showSlide(activeIndex + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        showSlide(activeIndex - 1);
+      }
+      if (event.key === "Home") showSlide(0);
+      if (event.key === "End") showSlide(slides.length - 1);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
